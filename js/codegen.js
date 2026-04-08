@@ -169,6 +169,156 @@ struct StatItem: Identifiable {
 }
 
 `;
+    if (L.has('calendar')) m += `struct CalendarEvent: Identifiable {
+    let id = UUID()
+    let icon: String
+    let title: String
+    let time: String
+
+    static let today: [CalendarEvent] = [
+        .init(icon: "building.2.fill", title: "팀 미팅", time: "10:00 - 11:00"),
+        .init(icon: "fork.knife", title: "점심 약속", time: "12:30 - 13:30"),
+        .init(icon: "laptopcomputer", title: "코드 리뷰", time: "15:00 - 16:00"),
+    ]
+}
+
+`;
+    if (L.has('gallery')) m += `struct PhotoAlbum: Identifiable {
+    let id = UUID()
+    let icon: String
+    let name: String
+    let count: String
+
+    static let albums: [PhotoAlbum] = [
+        .init(icon: "heart.fill", name: "즐겨찾기", count: "42장"),
+        .init(icon: "camera.fill", name: "셀카", count: "128장"),
+        .init(icon: "photo.fill", name: "여행", count: "256장"),
+    ]
+}
+
+`;
+    if (L.has('map')) m += `struct Place: Identifiable {
+    let id = UUID()
+    let icon: String
+    let name: String
+    let distance: String
+
+    static let nearby: [Place] = [
+        .init(icon: "cup.and.saucer.fill", name: "블루보틀 커피", distance: "350m · 영업 중"),
+        .init(icon: "takeoutbag.and.cup.and.straw.fill", name: "미소라멘", distance: "500m · 영업 중"),
+        .init(icon: "books.vertical.fill", name: "교보문고", distance: "800m · 영업 중"),
+        .init(icon: "cross.case.fill", name: "서울병원", distance: "1.2km · 영업 중"),
+    ]
+}
+
+`;
+    if (L.has('finance')) m += `struct Transaction: Identifiable {
+    let id = UUID()
+    let icon: String
+    let name: String
+    let detail: String
+    let amount: String
+    let isIncome: Bool
+
+    static let recent: [Transaction] = [
+        .init(icon: "cart.fill", name: "쿠팡", detail: "어제 · 카드", amount: "-₩35,000", isIncome: false),
+        .init(icon: "banknote.fill", name: "급여", detail: "4월 1일 · 이체", amount: "+₩3,200,000", isIncome: true),
+        .init(icon: "cup.and.saucer.fill", name: "스타벅스", detail: "4월 1일 · 카드", amount: "-₩5,500", isIncome: false),
+    ]
+}
+
+`;
+    if (L.has('podcast')) m += `struct Episode: Identifiable {
+    let id = UUID()
+    let title: String
+    let duration: String
+    let date: String
+
+    static let episodes: [Episode] = [
+        .init(title: "EP.41 메타버스의 현재", duration: "28분", date: "3일 전"),
+        .init(title: "EP.40 클라우드 전쟁", duration: "35분", date: "1주 전"),
+        .init(title: "EP.39 스타트업 이야기", duration: "42분", date: "2주 전"),
+        .init(title: "EP.38 프로그래밍 언어 트렌드", duration: "31분", date: "3주 전"),
+    ]
+}
+
+`;
+    if (L.has('recipe')) m += `struct Recipe: Identifiable {
+    let id = UUID()
+    let emoji: String
+    let name: String
+    let time: String
+
+    static let popular: [Recipe] = [
+        .init(emoji: "🍝", name: "까르보나라", time: "30분"),
+        .init(emoji: "🍣", name: "연어 초밥", time: "45분"),
+        .init(emoji: "🥘", name: "김치찌개", time: "20분"),
+        .init(emoji: "🍰", name: "티라미수", time: "60분"),
+    ]
+}
+
+struct Ingredient: Identifiable {
+    let id = UUID()
+    let icon: String
+    let name: String
+    let note: String
+
+    static let samples: [Ingredient] = [
+        .init(icon: "🥚", name: "계란 3개", note: "필수"),
+        .init(icon: "🧀", name: "파마산 치즈", note: "필수"),
+        .init(icon: "🥓", name: "베이컨 100g", note: "선택"),
+    ]
+}
+
+`;
+    if (L.has('travel')) m += `struct TravelDestination: Identifiable {
+    let id = UUID()
+    let emoji: String
+    let name: String
+
+    static let popular: [TravelDestination] = [
+        .init(emoji: "🗼", name: "파리"),
+        .init(emoji: "🗽", name: "뉴욕"),
+        .init(emoji: "🏯", name: "교토"),
+        .init(emoji: "🏖", name: "발리"),
+    ]
+}
+
+`;
+    if (L.has('todo')) m += `struct TodoItem: Identifiable {
+    let id = UUID()
+    let title: String
+    let category: String
+    let time: String
+    let isDone: Bool
+
+    static let samples: [TodoItem] = [
+        .init(title: "디자인 리뷰", category: "업무", time: "오전 10시", isDone: true),
+        .init(title: "장보기", category: "개인", time: "오후 1시", isDone: true),
+        .init(title: "운동", category: "개인", time: "오전 7시", isDone: true),
+        .init(title: "API 문서 작성", category: "업무", time: "오후 2시", isDone: false),
+        .init(title: "팀 미팅", category: "업무", time: "오후 3시", isDone: false),
+        .init(title: "독서", category: "개인", time: "오후 8시", isDone: false),
+        .init(title: "프레젠테이션 준비", category: "업무", time: "오후 5시", isDone: false),
+        .init(title: "생필품 구매", category: "쇼핑", time: "저녁", isDone: false),
+    ]
+}
+
+`;
+    if (L.has('video')) m += `struct VideoItem: Identifiable {
+    let id = UUID()
+    let title: String
+    let channel: String
+    let views: String
+
+    static let recommended: [VideoItem] = [
+        .init(title: "Flutter vs SwiftUI 비교", channel: "테크리뷰", views: "8.5K"),
+        .init(title: "iOS 18 새로운 기능 총정리", channel: "앱개발자", views: "24K"),
+        .init(title: "디자인 시스템 만들기", channel: "UI랩", views: "5.2K"),
+    ]
+}
+
+`;
     if (L.has('dashboard')) m += `struct DashboardStat: Identifiable {
     let id = UUID()
     let icon: String
@@ -1055,6 +1205,774 @@ struct SettingsRow: View {
             Image(systemName: "chevron.right")
                 .font(.caption)
                 .foregroundStyle(.tertiary)
+        }
+    }
+}`,
+
+    calendar: (name) => `// MARK: - CalendarView
+
+struct CalendarView: View {
+    @State private var selectedDate = Date()
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 16) {
+                    // Calendar Grid
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 7), spacing: 8) {
+                        ForEach(["일","월","화","수","목","금","토"], id: \\.self) { day in
+                            Text(day)
+                                .font(.caption2).bold()
+                                .foregroundStyle(.secondary)
+                        }
+                        ForEach(1...30, id: \\.self) { day in
+                            Text("\\(day)")
+                                .font(.caption)
+                                .frame(width: 32, height: 32)
+                                .background(day == 8 ? AppTheme.primary : .clear)
+                                .foregroundStyle(day == 8 ? .white : .primary)
+                                .clipShape(Circle())
+                        }
+                    }
+                    .padding(.horizontal)
+
+                    // Events
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("오늘의 일정")
+                            .font(.headline).bold()
+                            .padding(.horizontal)
+
+                        ForEach(CalendarEvent.today) { event in
+                            HStack(spacing: 12) {
+                                Image(systemName: event.icon)
+                                    .frame(width: 40, height: 40)
+                                    .background(AppTheme.cardBackground)
+                                    .clipShape(RoundedRectangle(cornerRadius: 10))
+
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(event.title)
+                                        .font(.subheadline).bold()
+                                    Text(event.time)
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                            }
+                            .padding(12)
+                            .background(.white.opacity(0.06))
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                            .padding(.horizontal)
+                        }
+                    }
+                }
+                .padding(.bottom, 20)
+            }
+            .navigationTitle("4월 2026")
+            .navigationBarTitleDisplayMode(.large)
+        }
+        .preferredColorScheme(.dark)
+    }
+}`,
+
+    gallery: (name) => `// MARK: - GalleryView
+
+struct GalleryView: View {
+    let columns = Array(repeating: GridItem(.flexible(), spacing: 2), count: 3)
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 16) {
+                    // Photo Grid
+                    LazyVGrid(columns: columns, spacing: 2) {
+                        ForEach(0..<9, id: \\.self) { index in
+                            Rectangle()
+                                .fill(AppTheme.cardBackground)
+                                .aspectRatio(1, contentMode: .fill)
+                                .overlay(
+                                    Image(systemName: "photo.fill")
+                                        .foregroundStyle(AppTheme.primary.opacity(0.5))
+                                )
+                        }
+                    }
+
+                    // Albums
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("앨범")
+                            .font(.headline).bold()
+                            .padding(.horizontal)
+
+                        ForEach(PhotoAlbum.albums) { album in
+                            HStack(spacing: 12) {
+                                Image(systemName: album.icon)
+                                    .frame(width: 40, height: 40)
+                                    .background(AppTheme.cardBackground)
+                                    .clipShape(RoundedRectangle(cornerRadius: 10))
+
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(album.name)
+                                        .font(.subheadline).bold()
+                                    Text(album.count)
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                            }
+                            .padding(12)
+                            .background(.white.opacity(0.06))
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                            .padding(.horizontal)
+                        }
+                    }
+                }
+                .padding(.bottom, 20)
+            }
+            .navigationTitle("갤러리")
+            .navigationBarTitleDisplayMode(.large)
+        }
+        .preferredColorScheme(.dark)
+    }
+}`,
+
+    map: (name) => `// MARK: - MapView
+
+struct MapView: View {
+    @State private var searchText = ""
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 16) {
+                    // Map Placeholder
+                    RoundedRectangle(cornerRadius: 16)
+                        .fill(AppTheme.cardBackground)
+                        .frame(height: 200)
+                        .overlay(
+                            Image(systemName: "map.fill")
+                                .font(.system(size: 48))
+                                .foregroundStyle(AppTheme.primary.opacity(0.5))
+                        )
+                        .padding(.horizontal)
+
+                    // Nearby Places
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("근처 장소")
+                            .font(.headline).bold()
+                            .padding(.horizontal)
+
+                        ForEach(Place.nearby) { place in
+                            HStack(spacing: 12) {
+                                Image(systemName: place.icon)
+                                    .frame(width: 40, height: 40)
+                                    .background(AppTheme.cardBackground)
+                                    .clipShape(RoundedRectangle(cornerRadius: 10))
+
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(place.name)
+                                        .font(.subheadline).bold()
+                                    Text(place.distance)
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                            }
+                            .padding(12)
+                            .background(.white.opacity(0.06))
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                            .padding(.horizontal)
+                        }
+                    }
+                }
+                .padding(.bottom, 20)
+            }
+            .navigationTitle("주변 탐색")
+            .searchable(text: $searchText, prompt: "장소 검색")
+        }
+        .preferredColorScheme(.dark)
+    }
+}`,
+
+    finance: (name) => `// MARK: - FinanceView
+
+struct FinanceView: View {
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 16) {
+                    // Balance Card
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("총 잔액")
+                            .font(.caption)
+                            .foregroundStyle(.white.opacity(0.7))
+                        Text("₩2,450,000")
+                            .font(.system(size: 32, weight: .bold))
+                        Text("이번 달 +₩320,000")
+                            .font(.caption)
+                            .foregroundStyle(.white.opacity(0.6))
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(20)
+                    .background(
+                        LinearGradient(
+                            colors: [AppTheme.primary, AppTheme.secondary],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .clipShape(RoundedRectangle(cornerRadius: 20))
+                    .padding(.horizontal)
+
+                    // Quick Actions
+                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+                        QuickAction(icon: "arrow.up.right", label: "송금")
+                        QuickAction(icon: "creditcard.fill", label: "결제")
+                        QuickAction(icon: "chart.bar.fill", label: "투자")
+                        QuickAction(icon: "building.columns.fill", label: "적금")
+                    }
+                    .padding(.horizontal)
+
+                    // Transactions
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("최근 거래")
+                            .font(.headline).bold()
+                            .padding(.horizontal)
+
+                        ForEach(Transaction.recent) { tx in
+                            HStack(spacing: 12) {
+                                Image(systemName: tx.icon)
+                                    .frame(width: 40, height: 40)
+                                    .background(AppTheme.cardBackground)
+                                    .clipShape(RoundedRectangle(cornerRadius: 10))
+
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(tx.name).font(.subheadline).bold()
+                                    Text(tx.detail).font(.caption).foregroundStyle(.secondary)
+                                }
+
+                                Spacer()
+
+                                Text(tx.amount)
+                                    .font(.subheadline).bold()
+                                    .foregroundStyle(tx.isIncome ? .green : AppTheme.primary)
+                            }
+                            .padding(12)
+                            .background(.white.opacity(0.06))
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                            .padding(.horizontal)
+                        }
+                    }
+                }
+                .padding(.bottom, 20)
+            }
+            .navigationTitle("${name}")
+            .navigationBarTitleDisplayMode(.large)
+        }
+        .preferredColorScheme(.dark)
+    }
+}
+
+struct QuickAction: View {
+    let icon: String
+    let label: String
+
+    var body: some View {
+        VStack(spacing: 6) {
+            Image(systemName: icon)
+                .font(.title3)
+            Text(label)
+                .font(.caption2).bold()
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 14)
+        .background(AppTheme.cardBackground)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+}`,
+
+    podcast: (name) => `// MARK: - PodcastView
+
+struct PodcastView: View {
+    @State private var progress: Double = 0.6
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 16) {
+                    // Now Playing
+                    HStack(spacing: 14) {
+                        RoundedRectangle(cornerRadius: 14)
+                            .fill(
+                                LinearGradient(
+                                    colors: [AppTheme.primary, AppTheme.secondary],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                )
+                            )
+                            .frame(width: 100, height: 100)
+                            .overlay(
+                                Image(systemName: "mic.fill")
+                                    .font(.system(size: 36))
+                                    .foregroundStyle(.white.opacity(0.7))
+                            )
+
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("테크 토크쇼")
+                                .font(.headline).bold()
+                            Text("EP.42 · AI의 미래")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+
+                            ProgressView(value: progress)
+                                .tint(AppTheme.primary)
+                            HStack {
+                                Text("18:24").font(.caption2).foregroundStyle(.tertiary)
+                                Spacer()
+                                Text("32:10").font(.caption2).foregroundStyle(.tertiary)
+                            }
+                        }
+                    }
+                    .padding(.horizontal)
+
+                    // Episode List
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("에피소드 목록")
+                            .font(.headline).bold()
+                            .padding(.horizontal)
+
+                        ForEach(Episode.episodes) { ep in
+                            HStack(spacing: 12) {
+                                Image(systemName: "headphones")
+                                    .frame(width: 40, height: 40)
+                                    .background(AppTheme.cardBackground)
+                                    .clipShape(RoundedRectangle(cornerRadius: 10))
+
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(ep.title).font(.subheadline).bold()
+                                    Text("\\(ep.duration) · \\(ep.date)")
+                                        .font(.caption).foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                            }
+                            .padding(12)
+                            .background(.white.opacity(0.06))
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                            .padding(.horizontal)
+                        }
+                    }
+                }
+                .padding(.bottom, 20)
+            }
+            .navigationTitle("팟캐스트")
+            .navigationBarTitleDisplayMode(.large)
+        }
+        .preferredColorScheme(.dark)
+    }
+}`,
+
+    recipe: (name) => `// MARK: - RecipeView
+
+struct RecipeView: View {
+    @State private var selectedCategory = "전체"
+    let categories = ["전체", "한식", "양식", "일식", "디저트"]
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 16) {
+                    // Categories
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(categories, id: \\.self) { cat in
+                                Button {
+                                    selectedCategory = cat
+                                } label: {
+                                    Text(cat)
+                                        .font(.caption).bold()
+                                        .padding(.horizontal, 16)
+                                        .padding(.vertical, 8)
+                                        .background(selectedCategory == cat ? AppTheme.primary : .white.opacity(0.08))
+                                        .foregroundStyle(selectedCategory == cat ? .white : .secondary)
+                                        .clipShape(Capsule())
+                                }
+                            }
+                        }
+                        .padding(.horizontal)
+                    }
+
+                    // Recipe Grid
+                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+                        ForEach(Recipe.popular) { recipe in
+                            VStack(spacing: 0) {
+                                Text(recipe.emoji)
+                                    .font(.system(size: 40))
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: 100)
+                                    .background(AppTheme.cardBackground)
+
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(recipe.name).font(.caption).bold()
+                                    Label(recipe.time, systemImage: "timer")
+                                        .font(.caption2)
+                                        .foregroundStyle(AppTheme.primary)
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(10)
+                            }
+                            .background(.white.opacity(0.04))
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
+                    }
+                    .padding(.horizontal)
+
+                    // Ingredients
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("재료 체크")
+                            .font(.headline).bold()
+                            .padding(.horizontal)
+
+                        ForEach(Ingredient.samples) { item in
+                            HStack(spacing: 12) {
+                                Text(item.icon).font(.title2)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(item.name).font(.subheadline).bold()
+                                    Text(item.note).font(.caption).foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                            }
+                            .padding(12)
+                            .background(.white.opacity(0.06))
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                            .padding(.horizontal)
+                        }
+                    }
+                }
+                .padding(.bottom, 20)
+            }
+            .navigationTitle("레시피")
+            .navigationBarTitleDisplayMode(.large)
+        }
+        .preferredColorScheme(.dark)
+    }
+}`,
+
+    travel: (name) => `// MARK: - TravelView
+
+struct TravelView: View {
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 16) {
+                    // Upcoming Trip
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("D-12")
+                            .font(.caption2).bold()
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 4)
+                            .background(.ultraThinMaterial)
+                            .clipShape(Capsule())
+
+                        Text("🇯🇵 도쿄 여행")
+                            .font(.title3).bold()
+                        Text("4월 20일 - 4월 24일 · 4박 5일")
+                            .font(.caption)
+                            .foregroundStyle(.white.opacity(0.7))
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(20)
+                    .background(
+                        LinearGradient(
+                            colors: [AppTheme.primary, AppTheme.secondary],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .foregroundStyle(.white)
+                    .clipShape(RoundedRectangle(cornerRadius: 20))
+                    .padding(.horizontal)
+
+                    // Popular Destinations
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("인기 여행지")
+                            .font(.headline).bold()
+                            .padding(.horizontal)
+
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 12) {
+                                ForEach(TravelDestination.popular) { dest in
+                                    VStack(spacing: 6) {
+                                        Text(dest.emoji)
+                                            .font(.system(size: 32))
+                                        Text(dest.name)
+                                            .font(.caption).bold()
+                                    }
+                                    .frame(width: 80)
+                                    .padding(.vertical, 14)
+                                    .background(AppTheme.cardBackground)
+                                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                                }
+                            }
+                            .padding(.horizontal)
+                        }
+                    }
+
+                    // Checklist
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("여행 체크리스트")
+                            .font(.headline).bold()
+                            .padding(.horizontal)
+
+                        ForEach(["✈️ 항공권 예약 — 완료", "🏨 호텔 예약 — 완료", "🎒 짐 싸기 — 진행 중"], id: \\.self) { item in
+                            let parts = item.split(separator: "—").map { String($0).trimmingCharacters(in: .whitespaces) }
+                            HStack {
+                                Text(parts[0]).font(.subheadline).bold()
+                                Spacer()
+                                Text(parts.count > 1 ? parts[1] : "")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .padding(14)
+                            .background(.white.opacity(0.06))
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                            .padding(.horizontal)
+                        }
+                    }
+                }
+                .padding(.bottom, 20)
+            }
+            .navigationTitle("여행")
+            .navigationBarTitleDisplayMode(.large)
+        }
+        .preferredColorScheme(.dark)
+    }
+}`,
+
+    todo: (name) => `// MARK: - TodoView
+
+struct TodoView: View {
+    @State private var selectedCategory = "전체"
+    let categories = ["전체", "업무", "개인", "쇼핑"]
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 16) {
+                    // Progress
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("오늘 8개 중 3개 완료")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        ProgressView(value: 3, total: 8)
+                            .tint(AppTheme.primary)
+                    }
+                    .padding(.horizontal)
+
+                    // Categories
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(categories, id: \\.self) { cat in
+                                Button {
+                                    selectedCategory = cat
+                                } label: {
+                                    Text(cat)
+                                        .font(.caption).bold()
+                                        .padding(.horizontal, 16)
+                                        .padding(.vertical, 8)
+                                        .background(selectedCategory == cat ? AppTheme.primary : .white.opacity(0.08))
+                                        .foregroundStyle(selectedCategory == cat ? .white : .secondary)
+                                        .clipShape(Capsule())
+                                }
+                            }
+                        }
+                        .padding(.horizontal)
+                    }
+
+                    // Todo Items
+                    ForEach(TodoItem.samples) { item in
+                        HStack(spacing: 12) {
+                            Image(systemName: item.isDone ? "checkmark.circle.fill" : "circle")
+                                .foregroundStyle(item.isDone ? AppTheme.primary : .secondary)
+                                .font(.title3)
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(item.title)
+                                    .font(.subheadline).bold()
+                                    .strikethrough(item.isDone)
+                                    .foregroundStyle(item.isDone ? .secondary : .primary)
+                                Text("\\(item.category) · \\(item.time)")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                        }
+                        .padding(14)
+                        .background(.white.opacity(0.06))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                        .padding(.horizontal)
+                    }
+                }
+                .padding(.bottom, 20)
+            }
+            .navigationTitle("할 일")
+            .navigationBarTitleDisplayMode(.large)
+        }
+        .preferredColorScheme(.dark)
+    }
+}`,
+
+    video: (name) => `// MARK: - VideoView
+
+struct VideoView: View {
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 16) {
+                    // Featured Video
+                    VStack(alignment: .leading, spacing: 0) {
+                        ZStack {
+                            RoundedRectangle(cornerRadius: 14)
+                                .fill(
+                                    LinearGradient(
+                                        colors: [AppTheme.primary.opacity(0.15), AppTheme.secondary.opacity(0.15)],
+                                        startPoint: .topLeading,
+                                        endPoint: .bottomTrailing
+                                    )
+                                )
+                                .frame(height: 200)
+
+                            Image(systemName: "play.circle.fill")
+                                .font(.system(size: 48))
+                                .foregroundStyle(.white.opacity(0.9))
+                        }
+
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("SwiftUI 완벽 가이드 #12")
+                                .font(.subheadline).bold()
+                            Text("코딩채널 · 조회수 12K · 3일 전")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        .padding(.vertical, 8)
+                    }
+                    .padding(.horizontal)
+
+                    // Recommended
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("추천 영상")
+                            .font(.headline).bold()
+                            .padding(.horizontal)
+
+                        ForEach(VideoItem.recommended) { video in
+                            HStack(spacing: 12) {
+                                RoundedRectangle(cornerRadius: 8)
+                                    .fill(AppTheme.cardBackground)
+                                    .frame(width: 120, height: 68)
+                                    .overlay(
+                                        Image(systemName: "play.fill")
+                                            .foregroundStyle(AppTheme.primary)
+                                    )
+
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(video.title)
+                                        .font(.caption).bold()
+                                        .lineLimit(2)
+                                    Text("\\(video.channel) · \\(video.views)회")
+                                        .font(.caption2)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                            }
+                            .padding(.horizontal)
+                        }
+                    }
+                }
+                .padding(.bottom, 20)
+            }
+            .navigationTitle("비디오")
+            .navigationBarTitleDisplayMode(.large)
+        }
+        .preferredColorScheme(.dark)
+    }
+}`,
+
+    profile: (name) => `// MARK: - ProfileView
+
+struct ProfileView: View {
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 16) {
+                    // Avatar & Name
+                    VStack(spacing: 8) {
+                        Circle()
+                            .fill(
+                                LinearGradient(
+                                    colors: [AppTheme.primary, AppTheme.secondary],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                )
+                            )
+                            .frame(width: 80, height: 80)
+                            .overlay(
+                                Image(systemName: "person.fill")
+                                    .font(.title)
+                                    .foregroundStyle(.white)
+                            )
+
+                        Text("${name}")
+                            .font(.title3).bold()
+                        Text("@${name.toLowerCase().replace(/\s/g, '')}")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.top, 10)
+
+                    // Stats
+                    HStack(spacing: 24) {
+                        ProfileStat2(value: "128", label: "게시물")
+                        ProfileStat2(value: "2.4K", label: "팔로워")
+                        ProfileStat2(value: "180", label: "팔로잉")
+                    }
+
+                    // Menu
+                    List {
+                        Section {
+                            Label("내 게시물", systemImage: "square.and.pencil")
+                            Label("좋아요", systemImage: "heart.fill")
+                            Label("저장한 항목", systemImage: "bookmark.fill")
+                            Label("활동 기록", systemImage: "chart.bar.fill")
+                        }
+
+                        Section {
+                            Label("설정", systemImage: "gearshape.fill")
+                            Label("도움말", systemImage: "questionmark.circle.fill")
+                            Label("로그아웃", systemImage: "rectangle.portrait.and.arrow.right")
+                                .foregroundStyle(.red)
+                        }
+                    }
+                    .listStyle(.insetGrouped)
+                    .frame(height: 400)
+                    .scrollDisabled(true)
+                }
+            }
+            .navigationTitle("프로필")
+            .navigationBarTitleDisplayMode(.inline)
+        }
+        .preferredColorScheme(.dark)
+    }
+}
+
+struct ProfileStat2: View {
+    let value: String
+    let label: String
+
+    var body: some View {
+        VStack(spacing: 2) {
+            Text(value)
+                .font(.subheadline).bold()
+                .foregroundStyle(AppTheme.primary)
+            Text(label)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
         }
     }
 }`,

@@ -20,6 +20,16 @@ window.TPL=[
   {id:'news',name:'뉴스',desc:'카테고리 + 아티클',emoji:'📰'},
   {id:'settings',name:'설정',desc:'iOS 설정 화면',emoji:'⚙️'},
   {id:'dashboard',name:'대시보드',desc:'통계 카드 그리드',emoji:'📊'},
+  {id:'calendar',name:'캘린더',desc:'월간 달력 + 일정',emoji:'📅'},
+  {id:'gallery',name:'포토 갤러리',desc:'사진 그리드 + 앨범',emoji:'🖼'},
+  {id:'map',name:'지도',desc:'맵뷰 + 장소 리스트',emoji:'🗺'},
+  {id:'finance',name:'금융',desc:'잔액 + 거래 내역',emoji:'💳'},
+  {id:'podcast',name:'팟캐스트',desc:'에피소드 + 플레이어',emoji:'🎙'},
+  {id:'recipe',name:'레시피',desc:'요리 카드 + 재료',emoji:'🍳'},
+  {id:'travel',name:'여행',desc:'여행지 카드 + 일정',emoji:'✈️'},
+  {id:'todo',name:'할 일',desc:'체크리스트 + 카테고리',emoji:'✅'},
+  {id:'video',name:'비디오',desc:'영상 피드 + 채널',emoji:'🎬'},
+  {id:'profile',name:'프로필',desc:'마이페이지 + 메뉴',emoji:'👤'},
 ];
 window.TABCFG=[
   {id:'5tab',name:'5탭',icons:['🏠','🔍','➕','🔔','👤'],sf:['house.fill','magnifyingglass','plus.circle.fill','bell.fill','person.fill'],labels:['Home','Search','Add','Alerts','Profile'],def:['appstore','social','music','chat','settings']},
